@@ -8,3 +8,8 @@
   - Fix strict groupBy
   - Fix checkboxes
   - Add confirms for actions
+1.2.2:
+  - Fix models crashing on construct and revisions not being recorded
+  - Fix revision history crashing on October 4
+  - Fix delete and restore affecting other records' revisions
+  - Fix double-escaped values and switch labels in diffs
