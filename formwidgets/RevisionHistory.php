@@ -237,7 +237,7 @@ class RevisionHistory extends FormWidgetBase
     {
         $onLabel = isset($field->config['on']) ? Lang::get($field->config['on'])
             : Lang::get('backend::lang.form.field_on');
-        $offLabel = isset($field->config['on']) ? Lang::get($field->config['off'])
+        $offLabel = isset($field->config['off']) ? Lang::get($field->config['off'])
             : Lang::get('backend::lang.form.field_off');
         $oldValue = $oldValue ? $onLabel : $offLabel;
         $newValue = $newValue ? $onLabel : $offLabel;
