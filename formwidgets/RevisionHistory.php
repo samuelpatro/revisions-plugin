@@ -4,10 +4,8 @@ namespace Samuell\Revisions\FormWidgets;
 
 use Backend\Classes\FormField;
 use Backend\Classes\FormWidgetBase;
-use Illuminate\Support\Facades\DB;
 use October\Rain\Exception\ValidationException;
 use Samuell\Revisions\Classes\Diff;
-use System\Models\Revision;
 use Validator;
 use Input;
 use Flash;
@@ -99,14 +97,22 @@ class RevisionHistory extends FormWidgetBase
         $this->validateInput();
         $modelClass = $this->getClass();
         $section = $modelClass::find($this->model->id);
-        $revision = Revision::find(input('revision_id'));
+        $revision = $this->model->revision_history()->find(input('revision_id'));
+
+        if (!$revision) {
+            Flash::warning(Lang::get('samuell.revisions::lang.messages.revision_not_found'));
+            return;
+        }
 
         if (input('restore_all')) {
-            $revisions = Revision::where('user_id', $revision->user_id)
-                ->where('created_at', $revision->created_at)->get();
+            $revisions = $this->model->revision_history()
+                ->where('user_id', $revision->user_id)
+                ->where('created_at', $revision->created_at)
+                ->get();
         } else {
-            $revisionIds = input('revisions');
-            $revisions = Revision::find($revisionIds);
+            $revisions = $this->model->revision_history()
+                ->whereIn('id', (array) input('revisions'))
+                ->get();
         }
 
         foreach ($revisions as $revision) {
@@ -270,11 +276,11 @@ class RevisionHistory extends FormWidgetBase
             return;
         }
 
-        if ($revision = Revision::where('id', input('revision_id'))->first()) {
-            Db::table('system_revisions')->where([
-                ['revisionable_id', $revision->revisionable_id],
-                ['created_at', $revision->created_at],
-            ])->delete();
+        if ($revision = $this->model->revision_history()->find(input('revision_id'))) {
+            $this->model->revision_history()
+                ->where('user_id', $revision->user_id)
+                ->where('created_at', $revision->created_at)
+                ->delete();
             Flash::success(Lang::get('samuell.revisions::lang.messages.successfully_deleted'));
         } else {
             Flash::warning(Lang::get('samuell.revisions::lang.messages.revision_not_found'));
@@ -299,8 +305,8 @@ class RevisionHistory extends FormWidgetBase
             return;
         }
 
-        if ($id = $this->model->id) {
-            Revision::where('revisionable_id', $id)->delete();
+        if ($this->model->exists) {
+            $this->model->revision_history()->delete();
 
             Flash::success(Lang::get('samuell.revisions::lang.messages.all_successfully_deleted'));
         } else {
