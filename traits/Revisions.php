@@ -3,7 +3,6 @@
 namespace Samuell\Revisions\Traits;
 
 use BackendAuth;
-use Exception;
 use System\Models\Revision;
 use October\Rain\Database\Traits\Revisionable;
 
@@ -14,9 +13,11 @@ trait Revisions
 {
     use Revisionable;
 
-    public static function initializeRevisionable()
+    public function initializeRevisions()
     {
-        $this->morphMany['revision_history'] = [Revision::class, 'name' => 'revisionable'];
+        if (!isset($this->morphMany['revision_history'])) {
+            $this->morphMany['revision_history'] = [Revision::class, 'name' => 'revisionable'];
+        }
     }
 
     public function getRevisionableUser()

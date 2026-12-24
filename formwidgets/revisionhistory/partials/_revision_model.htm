@@ -1,6 +1,6 @@
 <div class="revision_history">
     <?php foreach ($history as $revisions): ?>
-    <?php $record = array_first($revisions) ?>
+    <?php $record = $revisions->first() ?>
 
     <div class="modal-header">
         <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>

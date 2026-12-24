@@ -36,7 +36,7 @@
 <div class="revision_history">
     <ul>
         <?php foreach ($history as $revisions): ?>
-            <?php $record = array_first($revisions) ?>
+            <?php $record = $revisions->first() ?>
             <li>
                 <a data-control="popup" data-handler="onLoadRevision" data-extra-data="revision_id: <?= $record->id ?>"
                    href="javascript:;" data-size="giant">
