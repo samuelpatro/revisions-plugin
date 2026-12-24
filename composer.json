@@ -3,7 +3,7 @@
     "type": "october-plugin",
     "description": "Revisions allows to extend any model with Revisionable trait with more features and easy to use.",
     "license": "MIT",
-    "homepage": "https://github.com/Samuell1/revisions-plugin",
+    "homepage": "https://github.com/samuelpatro/revisions-plugin",
     "keywords": ["revisions", "changes", "octobercms"],
     "authors": [
         {
